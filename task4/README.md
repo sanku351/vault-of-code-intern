@@ -42,13 +42,13 @@ A modern, interactive, and fully responsive portfolio webpage showcasing video e
 
 ## 📁 File Structure
 
-\`\`\`
+```
 editkaro-portfolio/
 ├── index.html          # Main portfolio webpage (complete application)
 ├── style.css
 ├── index.js
 └── README.md           # This documentation file
-\`\`\`
+```
 
 ## 🎨 Customization Guide
 
@@ -60,7 +60,7 @@ editkaro-portfolio/
 ### Portfolio Content
 Edit the `portfolioData` array in the JavaScript section:
 
-\`\`\`javascript
+```javascript
 const portfolioData = [
     {
         id: 1,
@@ -71,7 +71,7 @@ const portfolioData = [
     },
     // Add more items...
 ];
-\`\`\`
+```
 
 ### Categories
 To add new categories:
@@ -133,14 +133,15 @@ The portfolio includes:
 
 ### Social Media Links
 Update the social media links in the footer section:
-\`\`\`html
+html
+```
 <div class="social-links">
     <a href="YOUR_INSTAGRAM_URL"><i class="fab fa-instagram"></i></a>
     <a href="YOUR_FACEBOOK_URL"><i class="fab fa-facebook"></i></a>
     <a href="YOUR_LINKEDIN_URL"><i class="fab fa-linkedin"></i></a>
     <a href="YOUR_GITHUB_URL"><i class="fab fa-github"></i></a>
 </div>
-\`\`\`
+```
 
 ## 🔧 Advanced Customization
 

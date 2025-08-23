@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Habit Tracker - AI-Powered Insights</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Smart Habits</h1>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="streak-counter">
+                        <i class="fas fa-fire"></i>
+                        <span id="currentStreak">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Overview -->
+            <section class="dashboard-overview">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-target"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalHabits">0</h3>
+                            <p>Active Habits</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="completionRate">0%</h3>
+                            <p>Completion Rate</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="todayCompleted">0</h3>
+                            <p>Today's Progress</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="currentMood">😊</h3>
+                            <p>Current Mood</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habit Management -->
+            <section class="habit-section">
+                <div class="section-header">
+                    <h2>Today's Habits</h2>
+                    <button class="add-habit-btn" id="addHabitBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Habit
+                    </button>
+                </div>
+                <div class="habits-container" id="habitsContainer">
+                    <!-- Habits will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- Analytics Dashboard -->
+            <section class="analytics-section">
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Weekly Progress</h3>
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Habit Distribution</h3>
+                        <canvas id="habitChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Mood Correlation</h3>
+                        <canvas id="moodChart"></canvas>
+                    </div>
+                    <div class="insights-card">
+                        <h3>AI Insights</h3>
+                        <div class="insights-content" id="insightsContent">
+                            <div class="insight-item">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>Your productivity peaks on Tuesdays. Consider scheduling important habits then.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mood Tracker Modal -->
+        <div class="modal" id="moodModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>How are you feeling today?</h3>
+                    <button class="close-btn" id="closeMoodModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="mood-selector">
+                    <button class="mood-btn" data-mood="😢" data-value="1">😢</button>
+                    <button class="mood-btn" data-mood="😕" data-value="2">😕</button>
+                    <button class="mood-btn" data-mood="😐" data-value="3">😐</button>
+                    <button class="mood-btn" data-mood="😊" data-value="4">😊</button>
+                    <button class="mood-btn" data-mood="😄" data-value="5">😄</button>
+                </div>
+                <button class="save-mood-btn" id="saveMoodBtn">Save Mood</button>
+            </div>
+        </div>
+
+        <!-- Add Habit Modal -->
+        <div class="modal" id="addHabitModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Habit</h3>
+                    <button class="close-btn" id="closeHabitModal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <form id="habitForm">
+                    <div class="form-group">
+                        <label for="habitName">Habit Name</label>
+                        <input type="text" id="habitName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="habitCategory">Category</label>
+                        <select id="habitCategory">
+                            <option value="health">Health</option>
+                            <option value="productivity">Productivity</option>
+                            <option value="learning">Learning</option>
+                            <option value="social">Social</option>
+                            <option value="creative">Creative</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="habitFrequency">Frequency</label>
+                        <select id="habitFrequency">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="custom">Custom</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="save-habit-btn">Create Habit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
